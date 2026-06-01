@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Rutina de Glow — Skincare & Belleza Argentina</title>
+  <meta name="description" content="Rutinas de skincare, productos recomendados y ofertas de belleza para el mercado argentino. Encontrá tu rutina ideal con Natura y más." />
+  <meta property="og:title" content="Tu Rutina de Glow" />
+  <meta property="og:description" content="Skincare y belleza natural para mujeres argentinas. Rutinas, productos y ofertas." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rosa:     #e8a0b0;
+      --magenta:  #AD214E;
+      --crema:    #fdf6f0;
+      --beige:    #f0e6d8;
+      --marron:   #6b3a3a;
+      --texto:    #2d1a1a;
+      --gris:     #9e8a8a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .5;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .35;
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-blob.b1 { width: 420px; height: 420px; background: var(--rosa); top: -80px; right: -100px; }
+    .hero-blob.b2 { width: 300px; height: 300px; background: var(--beige); bottom: 0; left: -60px; animation-delay: -4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%       { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 680px; }
+
+    .badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      border: 1px solid var(--rosa);
+      border-radius: 100px;
+      padding: .35rem 1rem;
+      margin-bottom: 1.8rem;
+      animation: fadeUp .8s ease both;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--texto);
+      animation: fadeUp .9s .1s ease both;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--magenta);
+    }
+
+    .hero-sub {
+      margin-top: 1.4rem;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--gris);
+      line-height: 1.7;
+      animation: fadeUp 1s .2s ease both;
+    }
+
+    .cta-group {
+      margin-top: 2.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      justify-content: center;
+      animation: fadeUp 1s .35s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .85rem 2rem;
+      border-radius: 100px;
+      font-size: .9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(173,33,78,.2); }
+
+    .btn-primary { background: var(--magenta); color: #fff; }
+    .btn-outline  { background: transparent; color: var(--magenta); border: 1.5px solid var(--magenta); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--magenta);
+      color: #fff;
+      padding: .9rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .strip-inner {
+      display: inline-flex;
+      gap: 3rem;
+      animation: scroll 20s linear infinite;
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECCIÓN GENÉRICA ── */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    .section-label {
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      font-weight: 500;
+      margin-bottom: .8rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--texto);
+      margin-bottom: 1rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--magenta); }
+
+    /* ── RUTINAS ── */
+    .rutinas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .rutina-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      border: 1px solid var(--beige);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .rutina-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rosa), var(--magenta));
+      transform: scaleX(0);
+      transition: transform .3s;
+      transform-origin: left;
+    }
+    .rutina-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(173,33,78,.1); }
+    .rutina-card:hover::after { transform: scaleX(1); }
+
+    .rutina-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .rutina-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: .5rem;
+      color: var(--texto);
+    }
+    .rutina-card p {
+      font-size: .88rem;
+      color: var(--gris);
+      line-height: 1.65;
+    }
+
+    /* ── PRODUCTOS DESTACADOS ── */
+    .productos-bg {
+      background: var(--beige);
+    }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+
+    .producto-card {
+      background: var(--crema);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(173,33,78,.08);
+      transition: transform .25s;
+    }
+    .producto-card:hover { transform: scale(1.03); }
+
+    .producto-emoji { font-size: 2.4rem; margin-bottom: .8rem; }
+
+    .producto-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--texto);
+      margin-bottom: .3rem;
+    }
+    .producto-card p {
+      font-size: .8rem;
+      color: var(--gris);
+      margin-bottom: 1rem;
+    }
+    .tag-oferta {
+      display: inline-block;
+      background: var(--magenta);
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      padding: .2rem .7rem;
+      border-radius: 100px;
+    }
+
+    /* ── PASOS ── */
+    .pasos-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 700px) {
+      .pasos-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .paso {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .paso-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--magenta);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .paso h4 {
+      font-weight: 500;
+      font-size: .95rem;
+      margin-bottom: .3rem;
+      color: var(--texto);
+    }
+    .paso p { font-size: .85rem; color: var(--gris); line-height: 1.6; }
+
+    .pasos-visual {
+      background: linear-gradient(135deg, var(--rosa) 0%, var(--magenta) 100%);
+      border-radius: 28px;
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #fff;
+    }
+    .pasos-visual .big-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .pasos-visual p { font-size: .85rem; opacity: .85; line-height: 1.6; }
+
+    /* ── REDES ── */
+    .redes-bg { background: var(--texto); color: var(--crema); }
+
+    .redes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .red-card {
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px;
+      padding: 1.8rem;
+      text-align: center;
+      transition: background .25s;
+      text-decoration: none;
+      color: var(--crema);
+    }
+    .red-card:hover { background: rgba(255,255,255,.06); }
+
+    .red-card .red-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .red-card h4 { font-size: .95rem; font-weight: 500; margin-bottom: .3rem; }
+    .red-card p { font-size: .78rem; opacity: .55; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--texto);
+      color: var(--crema);
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    footer .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: .5rem;
+    }
+    footer .footer-logo em { font-style: italic; color: var(--rosa); }
+
+    footer p { font-size: .8rem; opacity: .4; margin-top: .5rem; line-height: 1.7; }
+
+    footer a { color: var(--rosa); text-decoration: none; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
+    <div class="hero-inner">
+      <span class="badge">✦ Skincare &amp; Belleza Argentina</span>
+      <h1>Tu Rutina<br>de <em>Glow</em></h1>
+      <p class="hero-sub">
+        Productos recomendados, rutinas paso a paso<br>
+        y las mejores ofertas de belleza para vos.
+      </p>
+      <div class="cta-group">
+        <a href="https://www.naturacosmeticos.com.ar/consultoria/luchicn" target="_blank" class="btn btn-primary">
+          🌿 Ver productos Natura
+        </a>
+        <a href="#rutinas" class="btn btn-outline">
+          Conocé tu rutina
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-inner">
+      <span>✦ Skincare Natural</span>
+      <span>✦ Rutinas Personalizadas</span>
+      <span>✦ Productos Natura</span>
+      <span>✦ Ofertas del Día</span>
+      <span>✦ Belleza Sustentable</span>
+      <span>✦ Glow Garantizado</span>
+      <span>✦ Skincare Natural</span>
+      <span>✦ Rutinas Personalizadas</span>
+      <span>✦ Productos Natura</span>
+      <span>✦ Ofertas del Día</span>
+      <span>✦ Belleza Sustentable</span>
+      <span>✦ Glow Garantizado</span>
+    </div>
+  </div>
+
+  <!-- RUTINAS -->
+  <section id="rutinas">
+    <div class="container">
+      <p class="section-label reveal">Para cada tipo de piel</p>
+      <h2 class="section-title reveal">Encontrá tu <em>rutina ideal</em></h2>
+      <p class="reveal" style="color:var(--gris);max-width:520px;font-size:.95rem;line-height:1.7">
+        Rutinas diseñadas para el clima y estilo de vida argentino,
+        con productos accesibles y resultados reales.
+      </p>
+      <div class="rutinas-grid">
+        <div class="rutina-card reveal">
+          <div class="rutina-icon">💧</div>
+          <h3>Piel Seca</h3>
+          <p>Hidratación profunda con ingredientes nutritivos. Sérum de ácido hialurónico + crema barrera para recuperar la suavidad.</p>
+        </div>
+        <div class="rutina-card reveal">
+          <div class="rutina-icon">✨</div>
+          <h3>Piel Mixta</h3>
+          <p>Balance perfecto: limpieza suave, tonificación y cremas ligeras que regulan el brillo sin resecar las mejillas.</p>
+        </div>
+        <div class="rutina-card reveal">
+          <div class="rutina-icon">🌿</div>
+          <h3>Piel Sensible</h3>
+          <p>Ingredientes naturales y fórmulas sin fragancia. Natura Una y Ekos son ideales para pieles reactivas.</p>
+        </div>
+        <div class="rutina-card reveal">
+          <div class="rutina-icon">⏳</div>
+          <h3>Antiedad</h3>
+          <p>Línea Chronos de Natura: retinol, vitamina C y péptidos para una piel más firme y luminosa desde los 30.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="productos-bg">
+    <div class="container">
+      <p class="section-label reveal">Selección de la semana</p>
+      <h2 class="section-title reveal">Productos <em>recomendados</em></h2>
+      <div class="productos-grid">
+        <div class="producto-card reveal">
+          <div class="producto-emoji">🧴</div>
+          <h4>Chronos Antiedad 45+</h4>
+          <p>Crema reafirmante con tecnología brasileña</p>
+          <span class="tag-oferta">hasta 40% OFF</span>
+        </div>
+        <div class="producto-card reveal">
+          <div class="producto-emoji">🌺</div>
+          <h4>Ekos Maracuyá</h4>
+          <p>Hidratación corporal con ingredientes amazónicos</p>
+          <span class="tag-oferta">en oferta</span>
+        </div>
+        <div class="producto-card reveal">
+          <div class="producto-emoji">💆</div>
+          <h4>Una Sérum Facial</h4>
+          <p>Fórmula vegana para piel luminosa</p>
+          <span class="tag-oferta">nueva línea</span>
+        </div>
+        <div class="producto-card reveal">
+          <div class="producto-emoji">☀️</div>
+          <h4>FPS 50 Natura</h4>
+          <p>Protección solar diaria textura ultraligera</p>
+          <span class="tag-oferta">esencial</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem" class="reveal">
+        <a href="https://www.naturacosmeticos.com.ar/consultoria/luchicn" target="_blank" class="btn btn-primary">
+          Ver todas las ofertas →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASOS -->
+  <section>
+    <div class="container">
+      <p class="section-label reveal">Empezá hoy</p>
+      <h2 class="section-title reveal">Tu glow en <em>4 pasos</em></h2>
+      <div class="pasos-wrapper">
+        <div>
+          <div class="paso reveal">
+            <div class="paso-num">1</div>
+            <div>
+              <h4>Identificá tu tipo de piel</h4>
+              <p>Seca, mixta, grasa o sensible. Cada piel necesita cuidados diferentes.</p>
+            </div>
+          </div>
+          <div class="paso reveal">
+            <div class="paso-num">2</div>
+            <div>
+              <h4>Elegí tu rutina</h4>
+              <p>Mañana y noche. Mínimo 3 pasos: limpieza, hidratación y protección solar.</p>
+            </div>
+          </div>
+          <div class="paso reveal">
+            <div class="paso-num">3</div>
+            <div>
+              <h4>Seleccioná tus productos</h4>
+              <p>Te recomendamos productos de Natura con ingredientes naturales y precios accesibles.</p>
+            </div>
+          </div>
+          <div class="paso reveal">
+            <div class="paso-num">4</div>
+            <div>
+              <h4>Sé constante y brillá</h4>
+              <p>El glow real llega con consistencia. 21 días para ver los primeros cambios.</p>
+            </div>
+          </div>
+        </div>
+        <div class="pasos-visual reveal">
+          <div class="big-text">21<br>días</div>
+          <p>para empezar a ver<br>los resultados de tu<br>nueva rutina de glow ✨</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REDES -->
+  <section class="redes-bg">
+    <div class="container">
+      <p class="section-label reveal" style="color:var(--rosa)">Seguinos en redes</p>
+      <h2 class="section-title reveal" style="color:var(--crema)">Contenido nuevo <em style="color:var(--rosa)">todos los días</em></h2>
+      <div class="redes-grid">
+        <a href="https://instagram.com/turutinadeglow" target="_blank" class="red-card reveal">
+          <div class="red-icon">📸</div>
+          <h4>Instagram</h4>
+          <p>@turutinadeglow</p>
+        </a>
+        <a href="https://tiktok.com/@turutinadeglow" target="_blank" class="red-card reveal">
+          <div class="red-icon">🎵</div>
+          <h4>TikTok</h4>
+          <p>@turutinadeglow</p>
+        </a>
+        <a href="https://pinterest.com/turutinadeglow" target="_blank" class="red-card reveal">
+          <div class="red-icon">📌</div>
+          <h4>Pinterest</h4>
+          <p>turutinadeglow</p>
+        </a>
+        <a href="https://www.naturacosmeticos.com.ar/consultoria/luchicn" target="_blank" class="red-card reveal">
+          <div class="red-icon">🌿</div>
+          <h4>Tienda Natura</h4>
+          <p>Comprá con envío a toda Argentina</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Tu Rutina de <em>Glow</em></div>
+    <p>
+      Skincare &amp; Belleza para mujeres argentinas<br>
+      Productos recomendados con ❤️ · Consultora Natura: <a href="https://www.naturacosmeticos.com.ar/consultoria/luchicn" target="_blank">@luchicn</a>
+    </p>
+    <p style="margin-top:1.5rem">© 2026 Tu Rutina de Glow · Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
